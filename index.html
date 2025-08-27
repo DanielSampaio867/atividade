@@ -1,14 +1,239 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-br">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
+  
+  <title>Site da Atividade</title>
   <link href='/style.css' rel='stylesheet'>
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+<header>
+  <h1>Atividade </h1>
+
+  <h2> Direcionamento às perguntas </h2>
+</header>
+<section class="perguntas"><div>
+</nav>
+
+ <a href="#n1">Regra da cascata </a>
+
+<a href="#n2">O que é especificidade?</a>
+
+ <a href="#n3">Combinação de seletores</a>
+
+
+ <a href="#n4">Funcionamento das pseudo-classes</a>
+
+ <a href="#n5">Diferenças entre display inline e display block</a>
+   
+<a href="#n6"> Display inline e  display block</a>
+
+  <a href="#n7">Margin, padding e border</a>
+
+  <a href="#n8">Utilização da propriedade box-sizing: border-box</a> 
+
+ <a href="#n9">Sufixos</a>
+
+
+
+<nav>
+    </div>
+</section>
+
+<main>
+<section class="respostas">
+  <h3 id="n1">
+    Como funciona a regra da cascata no CSS?
+  </h3>
+ <p>A regra da cascata no CSS funciona selecionando a regra de estilo mais apropriada quando há conflitos, com base na origem (estilos do navegador, do utilizador ou do autor), na importância (!important vs. normal) e na especificidade do seletor. Se ainda houver empate, prevalece a regra declarada por último. Este mecanismo garante que o navegador aplique um estilo único a um elemento, mesmo que existam várias regras que poderiam ser usadas. </p>
+
+ <hr>
+
+ <h3 id="n2">O que é especificidade e qual a diferença entre a especificidade do seletor pela tag, seletor pela classe e seletor pelo id.</h3>
+ <p>Especificidade no CSS é o algoritmo que determina quais estilos serão aplicados a um elemento quando múltiplos seletores conflitam, definindo a "importância" de cada regra de estilo. </p>
+
+ <h4>Seletor de ID (#id):</h4>
+ <ul>
+<li>Especificidade: A mais alta. </li>
+<li>Uso: Seleciona um único elemento no documento, que deve ter um valor de ID exclusivo. É a forma mais específica de selecionar um elemento. </li>
+<li>Exemplo: Um estilo aplicado a um ID (#cabecalho) terá precedência sobre um estilo de classe ou tag. </li>
+</ul>
+
+<h4>Seletor de Classe (.classe):</h4>
+<ul><li>Especificidade: Intermediária, menor que ID, mas maior que tag. </li>
+  <li>Uso: Seleciona múltiplos elementos que compartilham um ou mais nomes de classe HTML. É usado quando um estilo deve ser aplicado a vários elementos. </li>
+  <li>Exemplo: Um estilo aplicado a uma classe (.alerta) será aplicado a todos os elementos com essa classe, substituindo um estilo de tag, mas sendo substituído por um estilo de ID. </li>
+</ul>
+
+
+<h4>Seletor de Tag (p, div):</h4>
+<ul>
+  <li>Especificidade: A mais baixa. </li>
+  <li>Uso: Seleciona todos os elementos de um tipo específico como todos os parágrafos  ou todas as divisões na página. </li>
+  <li>Exemplo: Um estilo aplicado a uma tag (p) afetará todos os elementos  e terá o menor peso na hierarquia, sendo facilmente substituído por seletores de classe ou ID. </li>
+</ul>
+
+<hr>
+
+<h3 id="n3">Explique a combinação de seletores, mostrando a combinação com espaço .primeiro h1, a combinação de filho .primeira > h1, a combinação de soma .primeira h1 + h1.</h3>
+
+<p>As combinações de seletores CSS definem a relação entre os elementos HTML que serão estilizados. O espaço (descendente) estiliza todos os descendentes de um elemento, o sinal de maior > (filho) estiliza apenas os filhos diretos, e o sinal de soma + (adjacente) estiliza o primeiro elemento imediatamente após o outro. 
+</p>
+
+<h4>Combinador de Descendência (Espaço) </h4>
+
+<ul>
+<li>Como funciona: Um espaço entre dois seletores indica que o segundo seletor deve ser aplicado a todos os elementos que são descendentes (filhos, netos, etc.) do primeiro elemento.</li>
+<li>Exemplo: .primeiro h1</li>
+<li>O que faz: Seleciona todos os elementos h1 que estão dentro de um elemento com a classe primeiro, independentemente da profundidade do aninhamento.</li>
+</ul>
+
+<h4> Combinador de Filho (>) </h4>
+
+<ul>
+  <li>Como funciona: O caractere > seleciona apenas os elementos que são filhos diretos do elemento especificado.</li>
+  <li>Exemplo: .primeiro > h1</li>
+  <li>O que faz: Seleciona os elementos h1 que são filhos diretos de um elemento com a classe primeiro, ignorando h1 que possam estar dentro de outros elementos aninhados dentro de .primeiro.</li>
+</ul>
+
+<h4> Combinador Adjacente (+) (Soma) </h4>
+<ul> <li>Como funciona: O sinal + é usado para selecionar o primeiro elemento que está imediatamente precedido por outro.</li>
+  <li>Exemplo: .primeiro h1 + h1</li>
+  <li>O que faz: Seleciona os elementos h1 que estão imediatamente após um outro elemento h1 que, por sua vez, é descendente de um elemento com a classe primeiro. É importante notar que esta combinação não selecionará o primeiro h1 se ele não for precedido por outro h1 após o .primeiro.</li>
+</ul>
+
+<h4>Resumo:</h4>
+<ul>
+  <li>Espaço (descendente): A B -> Seleciona todos os B dentro de A.</li>
+  <li>> (filho): A > B -> Seleciona os B que são filhos diretos de A.</li>
+  <li>+ (adjacente): A + B -> Seleciona o B que vem logo após A.</li>
+</ul>
+
+<hr>
+
+
+<h3 id="n4">Explique o funcionamento das pseudo-classes: first-child, last-child, nth-child, nth-of-type</h3>
+<p>As pseudo-classes first-child, last-child, nth-child, e nth-of-type permitem selecionar elementos com base na sua posição e tipo entre os irmãos. first-child e last-child selecionam o primeiro e último filho de um pai, respetivamente. nth-child seleciona o "n"-ésimo filho, independentemente do seu tipo, enquanto nth-of-type seleciona o "n"-ésimo elemento do tipo especificado dentro do pai. 
+</p>
+
+<h4>:first-child </h4>
+<ul>
+<li>Funcionamento: Seleciona o primeiro elemento filho de um elemento pai.
+</li>
+<li>Exemplo: Em uma lista (ul), ul li:first-child selecionaria apenas o primeiro item (li) da lista.
+</li>
+</ul>
+
+<h4>:last-child 
+</h4>
+
+<ul><li>Funcionamento: Seleciona o último elemento filho de um elemento pai.
+
+</li>
+
+<li>Diferença: Ao contrário do nth-last-of-type, o last-child é menos específico e seleciona o último filho, independentemente do seu tipo.
+</li>
+
+</ul>
+
+<h4>:nth-child(n)
+</h4>
+
+<ul>
+<li>Seleciona o "n"-ésimo elemento filho de um elemento pai, contando a partir do primeiro filho. 
+</li>
+<li>Um número específico (ex: :nth-child(2) seleciona o segundo filho). 
+</li>
+<li>Palavras-chave como even (pares) ou odd (ímpares). 
+</li>
+<li>Fórmulas (ex: 2n+1 para selecionar elementos ímpares). 
+</li>
+</ul>
+
+
+<h4>:nth-of-type(n)
+</h4>
+
+<ul>
+  <li>Seleciona o "n"-ésimo elemento do tipo especificado entre os irmãos de um elemento pai. 
+  </li>
+  <li>p:nth-of-type(3) selecionaria o terceiro elemento (p) dentro do seu pai, mesmo que haja outros elementos irmãos (como span ou div) entre eles. 
+  </li>
+  <li>É útil quando você precisa selecionar um elemento de um tipo específico e a posição dentro de todos os irmãos não é relevante. 
+  </li>
+</ul>
+<hr>
+
+<h3 id="n5">Explique as diferenças entre display inline e display block, inclusive as propriedades que podem ser aplicadas a um que não se aplicam ao outro.</h3>
+
+<p>A principal diferença é que elementos com display: block criam blocos que ocupam toda a largura disponível e iniciam em uma nova linha, enquanto elementos com display: inline ficam na mesma linha que outros elementos e apenas o espaço necessário para seu conteúdo. Elementos block aceitam propriedades de largura (width), altura (height), margin e padding em todas as direções, mas elementos inline não aceitam width, height ou margin-top/margin-bottom, e seu tamanho é definido pelo conteúdo. 
+</p>
+
+<hr>
+
+<h3 id="n6">Quais elementos são por padrão display inline e quais são display block.</h3>
+<p>Por padrão, os elementos HTML de display: block incluem div, p, h1-h6, ul, li e article, e são exibidos um abaixo do outro, ocupando toda a largura disponível e iniciando em uma nova linha. Já os elementos de display: inline, como span, a, strong e img, são exibidos um ao lado do outro, na mesma linha, ocupando apenas o espaço do seu conteúdo e não iniciam uma nova linha. 
+  </p>
+  <hr>
+
+  <h3 id="n7">Explique o serventia das propriedades margin, padding e border, bem como TODAS as opções possíveis de shorthand (1 valor, 2 valores, 3 valores e 4 valores), os sufixos: block, inline, top, bottom, left e right.</h3>
+
+  <p>As propriedades margin, padding e border definem espaços e contornos em elementos HTML.</p>
+
+  <h4>Serventia das propriedades
+  </h4>
+
+  <ul>
+<li>Margin: Cria um espaço externo, uma área de afastamento entre um elemento e os elementos vizinhos. 
+</li>
+<li>Padding: Cria um espaço interno, uma distância entre o conteúdo de um elemento e a sua própria borda. 
+</li>
+<li>Border: Desenha uma linha ou um contorno entre o padding e a margin do elemento. 
+</li>
+  </ul>
+
+  <h4>Propriedades Shorthand e seus valores
+  </h4>
+
+  <ul>
+<li>1 valor:
+  Define o valor para todos os lados (margin: 10px;). </li>
+  <li>2 valores:
+    O primeiro valor se aplica aos lados superior e inferior (padding-top/bottom), e o segundo aos lados esquerdo e direito (padding-left/right) (margin: 5px 10px;). </li>
+    <li>3 valores:
+      O primeiro valor define o espaçamento superior (margin-top), o segundo aplica-se aos lados esquerdo e direito (margin-left/right), e o terceiro ao lado inferior (margin-bottom) (padding: 5px 10px 20px;). </li>
+      <li>4 valores:
+        Os valores são definidos na ordem: superior, direita, inferior e esquerda (em sentido horário), (margin: 5px 10px 15px 30px;). 
+      </li>
+  </ul>
+
+  <h4 id="n9">Sufixos</h4>
+  <ul>
+    <li>top: Lado superior. </li>
+    <li>right: Lado direito. 
+    </li>
+    <li>bottom: Lado inferior. 
+    </li>
+    <li>left: Lado esquerdo. 
+    </li>
+  </ul>
+  <hr>
+
+  <h3 id="n8">Mostre a utilização da propriedade box-sizing: border-box</h3>
+  <p>A propriedade box-sizing: border-box; é utilizada em CSS para que a largura e a altura de um elemento, incluindo seu preenchimento (padding) e sua borda, sejam incluídas nas dimensões especificadas por width e height, e não somadas a elas, como acontece com o padrão content-box. Isso facilita muito o desenvolvimento de layouts responsivos e mais previsíveis, pois garante que um elemento terá o tamanho exato definido, independentemente do padding ou da borda que lhe são aplicados. 
+  </p>
+
+</section>
+
+
+
+</main>
+
+
+
+
+
+  
 </body>
 </html>
